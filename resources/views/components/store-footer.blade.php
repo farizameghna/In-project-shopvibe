@@ -37,7 +37,7 @@
 
     <div class="footer-bottom">
         <div class="container">
-            © 2026 ShopVibe. University Project Demo.
+            © 2026 ShopVibe. All Rights Reserved.
         </div>
     </div>
 </footer>
