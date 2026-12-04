@@ -214,7 +214,13 @@
                 ];
 
                 // Use the mapped image, or fall back to the database image.
-                $imageFile = $featuredImages[$product->name] ?? $product->image;
+                $imageFile = $featuredImages[$product->name] ?? null;
+
+                if (!$imageFile && ($localUrl = \App\Support\ProductImage::local($product->name))) {
+                    $imageFile = basename($localUrl);
+                }
+
+                $imageFile = $imageFile ?? $product->image;
 
                 // Verify that the image exists in the public folder.
                 $imagePath = $imageFile
