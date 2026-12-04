@@ -228,6 +228,8 @@
                     : null;
 
                 $imageExists = $imagePath && file_exists($imagePath);
+
+                $remoteUrl = $imageExists ? null : \App\Support\ProductImage::remote($product->name);
             @endphp
 
             <article class="product-card">
@@ -242,6 +244,14 @@
 
                         <img
                             src="{{ asset('images/products/' . $imageFile) }}"
+                            alt="{{ $product->name }}"
+                            loading="lazy"
+                        >
+
+                    @elseif($remoteUrl)
+
+                        <img
+                            src="{{ $remoteUrl }}"
                             alt="{{ $product->name }}"
                             loading="lazy"
                         >
