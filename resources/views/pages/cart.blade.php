@@ -36,7 +36,7 @@
                     <div class="cart-item">
                         <div class="cart-item-image">
                             <img
-                                src="{{ asset('images/products/' . $item->product->image) }}"
+                                src="{{ \App\Support\ProductImage::local($item->product->name) ?? ($item->product->image ? asset('storage/' . $item->product->image) : 'https://placehold.co/120x120?text=Product') }}"
                                 alt="{{ $item->product->name }}"
                                 onerror="this.src='https://placehold.co/120x120?text=Product'"
                             >

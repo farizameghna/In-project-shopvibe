@@ -105,11 +105,9 @@
 
             $productName = strtolower($product->name);
 
-            if ($productName === 'potato chips') {
-
-                $imageUrl = asset('images/products/potato-chips.jpg');
-
-            } else {
+            if ($localImage = \App\Support\ProductImage::local($product->name)) {
+    $imageUrl = $localImage;
+} else {
 
                 $imageUrl = $product->image
                     ? asset('storage/' . $product->image)
